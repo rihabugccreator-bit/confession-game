@@ -1,0 +1,201 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>For You 💌</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Screens */
+        .screen {
+            display: none;
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            width: 350px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .active {
+            display: block;
+        }
+
+        /* Buttons */
+        button {
+            padding: 10px 20px;
+            margin: 8px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+            button:hover {
+                transform: scale(1.05);
+            }
+
+        .nextBtn {
+            background: #ff6f91;
+            color: white;
+        }
+
+        .choiceBtn {
+            background: #ffd1dc;
+        }
+
+        #yesBtn {
+            background: #ff4d88;
+            color: white;
+            font-size: 16px;
+        }
+
+        #noBtn {
+            background: #999;
+            color: white;
+        }
+
+        /* Poem */
+        .poem {
+            direction: rtl;
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SCREEN 1 -->
+    <div class="screen active" id="screen1">
+        <h2>Welcome Reda 💖</h2>
+        <p>Let’s play a game 😏</p>
+        <button class="nextBtn" onclick="next(2)">Start</button>
+    </div>
+
+    <!-- SCREEN 2 QUIZ -->
+    <div class="screen" id="screen2">
+        <h2>Quiz about me 🎀</h2>
+
+        <p>1. What makes me happy the most?</p>
+        <button class="choiceBtn" onclick="answer(this, true)">Food 🍔</button>
+        <button class="choiceBtn" onclick="answer(this, false)">Sleep 😴</button>
+        <button class="choiceBtn" onclick="answer(this, false)">Money 💸</button>
+
+        <p>2. What do I always talk about?</p>
+        <button class="choiceBtn" onclick="answer(this, false)">School 📚</button>
+        <button class="choiceBtn" onclick="answer(this, true)">You 😏</button>
+        <button class="choiceBtn" onclick="answer(this, false)">Friends 👯‍♀️</button>
+
+        <p>3. What’s my favourite subject?</p>
+        <button class="choiceBtn" onclick="answer(this, true)">English 📖</button>
+        <button class="choiceBtn" onclick="answer(this, false)">Math 😭</button>
+        <button class="choiceBtn" onclick="answer(this, false)">COMPTA 💀</button>
+
+        <p>4. What do I secretly care about a lot?</p>
+        <button class="choiceBtn" onclick="answer(this, false)">Money 💰</button>
+        <button class="choiceBtn" onclick="answer(this, true)">Your eyes 👀</button>
+        <button class="choiceBtn" onclick="answer(this, false)">Sleep 😴</button>
+
+        <p id="scoreText"></p>
+        <button class="nextBtn" onclick="checkScore()">Finish Quiz</button>
+    </div>
+
+    <!-- SCREEN 3 POEM -->
+    <div class="screen" id="screen3">
+        <h2>For you… 💌</h2>
+
+        <div class="poem">
+            أيا سَوادَ عينيهِ، كيفَ استبَحتَ فؤادي؟<br>
+            أما كفاكَ سَبيُ الناظرينَ حتى غزوتَني؟<br><br>
+
+            نَظرةٌ منك تُلقي في الضلوعِ فِتنةً,<br>
+            كأنّها سِحرٌ لا يُقاوَمُ ولا يُجتَنبُ.
+        </div>
+
+        <button class="nextBtn" onclick="next(4)">Continue</button>
+    </div>
+
+    <!-- SCREEN 4 FINAL GAME -->
+    <div class="screen" id="screen4">
+        <h2>Final question… 😏</h2>
+        <h3>Katbghini? 💖</h3>
+
+        <button id="yesBtn" onclick="yes()">Yes 💕</button>
+        <button id="noBtn" onclick="noClick()">No 😈</button>
+
+        <p id="result"></p>
+    </div>
+
+    <script>
+function next(screenNumber) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById("screen" + screenNumber).classList.add("active");
+}
+
+/* QUIZ SYSTEM */
+let score = 0;
+let answered = 0;
+
+function answer(btn, correct) {
+    if (btn.classList.contains("clicked")) return;
+
+    btn.classList.add("clicked");
+    answered++;
+
+    if (correct) {
+        score++;
+        btn.style.background = "#a8e6cf";
+    } else {
+        btn.style.background = "#ff8b94";
+    }
+}
+
+function checkScore() {
+    if (answered < 4) {
+        document.getElementById("scoreText").innerText = "Answer all questions first 😤";
+        return;
+    }
+
+    if (score >= 3) {
+        document.getElementById("scoreText").innerText = "You know me well 😌💖";
+        setTimeout(() => next(3), 1500);
+    } else {
+        document.getElementById("scoreText").innerText = "Hmm… try again 🤨";
+
+        score = 0;
+        answered = 0;
+
+        document.querySelectorAll(".choiceBtn").forEach(btn => {
+            btn.classList.remove("clicked");
+            btn.style.background = "#ffd1dc";
+        });
+    }
+}
+
+/* FINAL GAME */
+let yesSize = 16;
+
+function noClick() {
+    yesSize += 10;
+    document.getElementById("yesBtn").style.fontSize = yesSize + "px";
+}
+
+function yes() {
+    document.getElementById("result").innerText = "I knew it 😌💖";
+}
+    </script>
+
+</body>
+</html>
